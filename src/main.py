@@ -17,7 +17,7 @@ import random
 
 #初始化顾客
 for i in range(客户数):
-    顾客列表.append(ecom.顾客(心理价位=random.randint(2, 5),余额=random.uniform(今日价格*10, 今日价格*20),工资=random.uniform(今日价格*5, 今日价格*10)))
+    顾客列表.append(ecom.顾客(心理价位=random.randint(2, 5),余额=random.uniform(今日价格*10, 今日价格*20)))
 
 #模拟循环
 for i in range(模拟天数):
@@ -26,8 +26,9 @@ for i in range(模拟天数):
 #发放工资
     if (i+1) % 30 == 0:
         国库 += 商家.收税(税率)
+        平均工资 = 国库 / len(顾客列表)
         for j in range(客户数):
-            顾客列表[j].领工资()  
+            顾客列表[j].领工资(工资=平均工资)  
         print("工资已发放")
 
 #调整税收

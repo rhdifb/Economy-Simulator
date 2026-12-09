@@ -18,18 +18,17 @@ def 税率调控(税率,国库):
         return 税率
 
 class 顾客:
-    def __init__(self,心理价位,余额,工资):
+    def __init__(self,心理价位,余额):
         self.心理价位 = 心理价位
         self.余额 = 余额
-        self.工资 = 工资
     def 购买(self,商品价格):
         if 商品价格 <= self.心理价位*1.5 and 商品价格 <= self.余额:
             self.余额 -= 商品价格
             return 1
         else:
             return 0
-    def 领工资(self):
-        self.余额 += self.工资
+    def 领工资(self,工资):
+        self.余额 += 工资
 class 商家:
     def __init__(self,进货成本,库存上限,余额):
         self.进货成本 = 进货成本
