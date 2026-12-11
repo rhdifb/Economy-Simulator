@@ -1,14 +1,5 @@
 import random
 
-def prc(今日价格,今日购买量,昨天购买量):
-    弹性力度 = random.uniform(0.1, 0.3)
-    if 昨天购买量 > 今日购买量:
-        return round(今日价格*(1-弹性力度), 2)
-    elif 昨天购买量 < 今日购买量:
-        return round(今日价格*(1+弹性力度), 2)
-    else:
-        return 今日价格
-
 def 税率调控(税率,国库):
     if 国库 < 500:
         return round(税率*1.1, 2)
@@ -30,11 +21,12 @@ class 顾客:
     def 领工资(self,工资):
         self.余额 += 工资
 class 商家:
-    def __init__(self,进货成本,库存上限,余额):
+    def __init__(self,进货成本,库存上限,余额, 预期顾客):
         self.进货成本 = 进货成本
         self.库存上限 = 库存上限
         self.余额 = 余额
         self.库存量 = 库存上限*0.5
+        self.预期顾客 = 预期顾客
     def 补货(self,补货量):
         if(self.余额 >= self.进货成本 * 补货量):
             self.余额 -= self.进货成本 * 补货量
@@ -46,3 +38,13 @@ class 商家:
         临时 = self.余额 * 税率
         self.余额 -= 临时
         return 临时
+    def 定价(self, 今日价格, 今日购买量):
+        弹性力度 = random.uniform(0.1, 0.3)
+        if 今日购买量 > round(self.预期顾客):
+            self.预期顾客+=1
+            return round(今日价格*(1+弹性力度), 2)
+        elif 今日购买量 < round(self.预期顾客):
+            self.预期顾客-=1
+            return round(今日价格*(1-弹性力度), 2)
+        else:
+            return round(今日价格*1.02, 2)
