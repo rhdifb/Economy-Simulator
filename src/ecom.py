@@ -2,11 +2,10 @@ import random
 
 def 税率调控(税率,国库):
     if 国库 < 500:
-        return round(税率*1.1, 2)
+        税率=round(税率*1.1, 2)
     elif 国库 > 1000:
-        return round(税率*0.9, 2)
-    else:
-        return 税率
+        税率=round(税率*0.9, 2)
+    return max(0.05, min(税率, 0.3))
 
 class 顾客:
     def __init__(self,心理价位,余额):
@@ -18,8 +17,11 @@ class 顾客:
             return 1
         else:
             return 0
+
+
     def 领工资(self,工资):
         self.余额 += 工资
+
 class 商家:
     def __init__(self,进货成本,库存上限,余额, 预期顾客):
         self.进货成本 = 进货成本
